@@ -19,10 +19,10 @@ button{font:700 17px "Courier New",monospace;width:100%;min-height:48px;margin-t
 button.alt{background:#5b4a86;color:#fff1dc;box-shadow:inset 0 -5px 0 #40336a}:focus-visible{outline:3px solid #ffc65c;outline-offset:2px}
 </style></head><body><main hidden><img src="icon-192.png" alt=""><h1>Explorers of the Wild Lands</h1>
 <div id="add" hidden><p id="how"></p><p>Then open it from there and type your code.</p><button class="alt" id="here">Play in the browser instead</button></div>
-<form id="f" hidden><p>Type the code you were given. You only need it once on this device.</p><input id="c" aria-label="Your code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the game</button><p id="m" role="status" style="margin-top:14px"></p></form></main>
+<form id="f" hidden><p>Type your personal code. You only need it once on this device.</p><input id="c" aria-label="Your code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the game</button><p id="m" role="status" style="margin-top:14px"></p></form></main>
 <script>
 (async()=>{
-const BUILD='f8da8e6e50bb',KEY='hushbell-code',$=i=>document.getElementById(i);
+const BUILD='2de3c8d92284',KEY='hushbell-code',$=i=>document.getElementById(i);
 const home=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),tidy=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -35,7 +35,7 @@ const open=async code=>{const d=await data(),A=crypto.subtle,aad=new TextEncoder
 const run=html=>{document.open();document.write(html);document.close()};
 const ask=t=>{document.querySelector('main').hidden=false;$('m').textContent=t||'';const form=()=>{$('add').hidden=true;$('f').hidden=false};
  if(home||t||!(ios||/Android/.test(navigator.userAgent)))form();else{$('add').hidden=false;$('how').textContent=ios?'Add this page to your Home Screen first: tap Share (or the three dots, then Share), then Add to Home Screen.':'Add this page to your Home screen first: open the browser menu and tap Add to Home screen.';$('here').onclick=form}
- $('f').onsubmit=async e=>{e.preventDefault();const c=tidy($('c').value);if(!c)return;$('m').textContent='Opening...';try{const h=await open(c);if(!h){$('m').textContent='That code does not work. Check it, or ask for a new one.';return}try{localStorage.setItem(KEY,c)}catch(e){}run(h)}catch(e){$('m').textContent='The game could not load. Go online and try again.'}}};
+ $('f').onsubmit=async e=>{e.preventDefault();const c=tidy($('c').value);if(!c)return;if(/^HUSHBELL1/.test(c)){$('m').textContent='That is your save code. Keep it: you paste it after the game opens. Here, type your personal code.';return}$('m').textContent='Opening...';try{const h=await open(c);if(!h){$('m').textContent='That code does not work. Check it, or ask for a new one.';return}try{localStorage.setItem(KEY,c)}catch(e){}run(h)}catch(e){$('m').textContent='The game could not load. Go online and try again.'}}};
 let had=null;try{had=localStorage.getItem(KEY)}catch(e){}
 if(!had)return ask();
 try{const h=await open(had);h?run(h):ask('Your code no longer works. Ask for a new one. Your saves are still on this device.')}catch(e){ask('The game could not load. Go online and open it again.')}
