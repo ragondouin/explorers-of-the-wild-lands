@@ -29,7 +29,7 @@ button.alt{background:#5b4a86;color:#fff1dc;box-shadow:inset 0 -5px 0 #40336a}:f
 <form id="f" hidden><p>Type your personal code. You only need it once on this device.</p><input id="c" aria-label="Your code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the game</button><p id="m" role="status" style="margin-top:14px"></p></form></main>
 <script>
 (async()=>{
-const BUILD='43c6402de1f1',KEY='hushbell-code',$=i=>document.getElementById(i);
+const BUILD='fddd4664c252',KEY='hushbell-code',$=i=>document.getElementById(i);
 const home=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),tidy=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
