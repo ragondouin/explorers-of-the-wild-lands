@@ -1,5 +1,5 @@
 /* Keeps the whole game on the device. A new build downloads fully before it replaces the old one. Saves are not stored here. */
-const BUILD='8a53eb16ac6f',PRE='hushbell-app-',NAME=PRE+BUILD,FILES=['./','game.dat','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const BUILD='b255f1ecc763',PRE='hushbell-app-',NAME=PRE+BUILD,FILES=['./','game.dat','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const got=await Promise.all(FILES.map(async f=>{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw Error(f);return[f,r]}));
   if(!(await got[0][1].clone().text()).includes("BUILD='"+BUILD+"'"))throw Error('page and worker are from different builds');
